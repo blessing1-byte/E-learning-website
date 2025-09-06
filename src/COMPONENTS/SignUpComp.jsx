@@ -20,6 +20,7 @@ const SignUpComp = () => {
     e.preventDefault();
     console.log("submitted", form);
   };
+  12345;
   const inputFields = [
     {
       type: "text",
