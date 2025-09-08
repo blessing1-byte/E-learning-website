@@ -1,4 +1,5 @@
 import React from "react";
+import cookies from "js-cookie";
 
 const SignUpComp = () => {
   const [form, setForm] = React.useState({
@@ -19,8 +20,15 @@ const SignUpComp = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("submitted", form);
+    const userData = {
+      name: form.name,
+      email: form.email,
+      password: form.password,
+    };
+    cookies.set("user", JSON.stringify(userData), { expires: 30 });
+    console.log("SAVED", userData);
+    const User = cookies.get("user");
   };
-  12345;
   const inputFields = [
     {
       type: "text",
