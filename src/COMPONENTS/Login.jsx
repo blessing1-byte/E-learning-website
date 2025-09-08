@@ -7,7 +7,8 @@ const Login = () => {
     email: "",
     password: "",
   });
-  const handleSubmit = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
     let cookieUser = Cookies.get("user");
     const user = cookieUser ? JSON.parse(cookieUser) : null;
     if (
@@ -16,9 +17,10 @@ const Login = () => {
       user.name == loggedInUser.name &&
       user.password == loggedInUser.password
     ) {
+      alert("Successful Login");
       console.log("Successful Login");
     } else {
-      console.log("User Not Registered");
+      alert("User Not Registered");
     }
   };
 
@@ -64,6 +66,7 @@ const Login = () => {
             onChange={handleChange}
           />
         ))}
+        <button type="submit">submit</button>
       </form>
     </div>
   );
